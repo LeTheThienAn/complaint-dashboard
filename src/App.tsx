@@ -12,7 +12,7 @@ const H=({children,h=260}:any)=><div style={{height:h}}><ResponsiveContainer>{ch
 const Table=({title,rows}:{title:string;rows:ReturnType<typeof grp>})=><Card t={title}><table className="w-full text-sm"><thead className="text-left text-slate-400"><tr><th>Group</th><th>Complaints</th><th className="w-1/3">Satisfied %</th><th>Avg score</th><th>Avg response (d)</th></tr></thead><tbody>{rows.map(r=><tr key={r.k} className="border-t border-[#1e2d45]"><td className="py-1">{r.k}</td><td>{r.n}</td><td><div className="flex items-center gap-2"><div className="h-2 rounded bg-cyan-400" style={{width:`${r.sat*0.6}%`}}/>{f1(r.sat)}</div></td><td>{f1(r.score)}</td><td>{f1(r.rt)}</td></tr>)}</tbody></table></Card>;
 export default function App(){
  const [page,setPage]=useState(0);const [raw,setRaw]=useState<Row[]>([]);const [filt,setFilt]=useState<Record<string,string>>({});const [err,setErr]=useState('');
- useEffect(()=>{load('/complaints.csv').then(setRaw).catch(()=>setErr('Could not auto-load complaints.csv. Use Data → Upload.'))},[]);
+ useEffect(()=>{load(import.meta.env.BASE_URL+'complaints.csv').then(setRaw).catch(()=>setErr('Could not auto-load complaints.csv. Use Data → Upload.'))},[]);
  const P=useMemo(()=>parseRows(raw),[raw]);const all=P.data;
  const rows=useMemo(()=>all.filter(r=>FIELDS.every(([k])=>!filt[k]||(r as any)[k]===filt[k])),[all,filt]);
  const S=stat(rows);const mo=useMemo(()=>grp(rows,r=>r.m).sort((a,b)=>a.k<b.k?-1:1),[rows]);
